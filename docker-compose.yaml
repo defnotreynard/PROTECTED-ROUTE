@@ -5,7 +5,7 @@ services:
         build:
             context: .
             dockerfile: Dockerfile
-        container_name: test-php-1
+        container_name: PROTECTED-ROUTE
         working_dir: /var/www/html
         volumes:
             - ./:/var/www/html
@@ -14,7 +14,7 @@ services:
 
     mysql:
         image: mysql:8.0
-        container_name: test-mysql-1
+        container_name: protected-mysql-1
         environment:
             MYSQL_ROOT_PASSWORD: test-demo
             MYSQL_DATABASE: test-demo-db
@@ -26,7 +26,7 @@ services:
 
     phpmyadmin:
         image: phpmyadmin/phpmyadmin
-        container_name: test-phpmyadmin-1
+        container_name: protected-phpmyadmin-1
         environment:
             PMA_HOST: mysql
             PMA_USER: test_demo_user
@@ -38,7 +38,7 @@ services:
 
     nginx:
         image: nginx:latest
-        container_name: test-nginx-1
+        container_name: protected-nginx-1
         ports:
             - "8081:80"
         volumes:
