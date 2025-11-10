@@ -2,17 +2,20 @@ security:
     password_hashers:
         Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface: "auto"
 
+    role_hierarchy:
+        ROLE_ADMIN: [ROLE_USER]
+
     providers:
         in_memory:
             memory:
                 users:
                     admin:
                         # password = admin123
-                        password: "$2y$13$wBv1zTCcJSRm.N5yrhbe3eKaSGcRNa36YOiM07gWW3IcZfoToR8Km"
+                        password: "$2y$13$ipmCJAzt6yo9xmGQcVmek.7zmSuuSaxiu/Yh3EuHu47I2gFk0Xl7C"
                         roles: ["ROLE_ADMIN"]
                     user:
                         # password = user123
-                        password: "$2y$13$NhhbRHzVd0miQBPWqIa19.Fhf8lW3jwklwmrFsD6uvYgGVhWE2mSy"
+                        password: "$2y$13$q8SzansSj5UrYCNXsRKMT.KXN4hbC3T6AO8hfey8AmQ5nSttKmGji"
                         roles: ["ROLE_USER"]
 
     firewalls:
@@ -26,5 +29,4 @@ security:
             http_basic: ~
 
     access_control:
-        # Only logged-in users (any role) can access /dashboard
         - { path: ^/dashboard, roles: ROLE_USER }
