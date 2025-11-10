@@ -3,8 +3,11 @@
 namespace App\Controller;
 
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Component\Routing\Annotation\Route;
 
+#[IsGranted('ROLE_USER')]
+#[Route('/category')]
 class DashboardController
 {
   #[Route('/dashboard', name: 'dashboard')]
